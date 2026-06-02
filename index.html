@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>テキサスポーカーの勝率</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>テキサスポーカーの勝率</h1>
+      <p>勝率・ベット目安・相手の強いハンド予測</p>
+    </header>
+
+    <section class="top-area">
+      <div class="stage-box">
+        <label>ステージ</label>
+        <div class="stage-buttons">
+          <button class="stage-btn active" data-stage="preflop">プリフロップ</button>
+          <button class="stage-btn" data-stage="flop">フロップ</button>
+          <button class="stage-btn" data-stage="turn">ターン</button>
+          <button class="stage-btn" data-stage="river">リバー</button>
+        </div>
+      </div>
+
+      <div class="players-box">
+        <label>参加人数</label>
+        <input id="players" type="number" min="2" max="9" value="6" />
+      </div>
+    </section>
+
+    <section class="card-section">
+      <h2>ボード（場のカード）</h2>
+      <div class="card-row board-row">
+        <select id="board1"></select>
+        <select id="board2"></select>
+        <select id="board3"></select>
+        <select id="board4"></select>
+        <select id="board5"></select>
+      </div>
+    </section>
+
+    <section class="card-section hero-section">
+      <h2>自分のハンド（2枚）</h2>
+      <div class="hero-area">
+        <div class="card-row hero-row">
+          <select id="hole1"></select>
+          <select id="hole2"></select>
+        </div>
+        <button id="resetBtn" type="button">リセット</button>
+      </div>
+    </section>
+
+    <section class="result-section">
+      <h2>勝率（シミュレーション結果）</h2>
+      <div class="winrate-area">
+        <div id="winrateText">--%</div>
+        <div class="winrate-bar">
+          <div id="winrateFill"></div>
+        </div>
+      </div>
+      <p>必要勝率：<span id="requiredWinrate">--%</span></p>
+    </section>
+
+    <section class="pot-section">
+      <h2>ポット・ベット情報</h2>
+
+      <div class="pot-grid">
+        <div class="pot-item">
+          <div class="circle">1</div>
+          <label>現在のポット額</label>
+          <input id="pot" type="number" value="1000" />
+          <span>円</span>
+        </div>
+
+        <div class="pot-item">
+          <div class="circle">2</div>
+          <label>ベット額目安</label>
+          <div class="readonly" id="betAmount">--</div>
+          <span>円</span>
+        </div>
+
+        <div class="pot-item">
+          <div class="circle">3</div>
+          <label>レイズ目安額</label>
+          <div class="readonly" id="raiseAmount">--</div>
+          <span>円</span>
+        </div>
+
+      </div>
+
+      <div class="blind-grid">
+        <div>
+          <label>SB</label>
+          <input id="sb" type="number" value="100" />
+        </div>
+        <div>
+          <label>BB</label>
+          <input id="bb" type="number" value="200" />
+        </div>
+      </div>
+    </section>
+
+    <section class="action-section">
+      <h2>アクション選択（おすすめ）</h2>
+
+      <div class="action-buttons">
+        <button id="betBtn" class="action-card" type="button">
+          <strong>ベット</strong>
+          <span id="betText">--</span>
+        </button>
+
+        <button id="callBtn" class="action-card" type="button">
+          <strong>コール</strong>
+          <span id="callText">--</span>
+        </button>
+
+        <button id="raiseBtn" class="action-card" type="button">
+          <strong>レイズ</strong>
+          <span id="raiseText">--</span>
+        </button>
+
+        <button id="checkBtn" class="action-card" type="button">
+          <strong>チェック</strong>
+          <span id="checkText">--</span>
+        </button>
+
+        <button id="foldBtn" class="action-card" type="button">
+          <strong>フォールド</strong>
+          <span id="foldText">--</span>
+        </button>
+      </div>
+
+      <div class="reason-box">
+        <strong>おすすめ理由</strong>
+        <p id="actionReason">カードを選んで計算してください。</p>
+      </div>
+    </section>
+
+    <section class="opponent-section">
+      <h2>相手のハンド予想</h2>
+      <p class="small">あなたより強い可能性があるハンドのみ表示</p>
+      <div id="dangerHands" class="danger-list">--</div>
+    </section>
+
+    <section class="memo-section">
+      <h2>メモ</h2>
+      <ul id="memoList">
+        <li>カードを選んで「再計算する」を押してください。</li>
+      </ul>
+    </section>
+
+    <button id="calculateBtn" type="button" onclick="calculate()">再計算する</button>
+    
+    <input id="callAmount" type="hidden" value="0">
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
